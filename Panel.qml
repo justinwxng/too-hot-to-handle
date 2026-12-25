@@ -38,6 +38,10 @@ Panel {
 
   readonly property string modeHelperPath: "/usr/local/libexec/too-hot-to-handle/set_fan_mode.py"
 
+  readonly property bool vertical: !!(bar && bar.vertical)
+  readonly property int barSize: bar && bar.barSize ? bar.barSize : Style.bar.sizeHorizontal
+  readonly property string fixedEdge: "center"
+
   readonly property bool hasFans: fans.length > 0
   readonly property var topFan: paceFan()
   readonly property real topPace: FanModel.runRateForFan(topFan)
@@ -244,8 +248,10 @@ Panel {
     return strings.t(fan.index === 2 ? "fan.fallback.2" : "fan.fallback.1")
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // Left/right bars size the slot from the bar thickness; top/bottom bars
+  // keep the icon slot. BarIconButton already swaps its own hit area.
+  implicitWidth: vertical ? barSize : button.implicitWidth
+  implicitHeight: vertical ? button.implicitHeight : barSize
 
   onOpenedChanged: {
     setPace()

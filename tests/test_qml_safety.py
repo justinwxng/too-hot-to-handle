@@ -94,6 +94,10 @@ class QmlSafetyTest(unittest.TestCase):
         self.assertNotIn("setMode(parsed", text)
         self.assertIn("paceForIndex", text)
         self.assertIn("fanByIndex", text)
+        self.assertIn("readonly property bool vertical: !!(bar && bar.vertical)", text)
+        self.assertIn("readonly property int barSize:", text)
+        self.assertIn("implicitWidth: vertical ? barSize : button.implicitWidth", text)
+        self.assertIn("implicitHeight: vertical ? button.implicitHeight : barSize", text)
 
     def test_appearance_toggle_writes_only_light_or_dark(self):
         text = (ROOT / "Panel.qml").read_text(encoding="utf-8")
