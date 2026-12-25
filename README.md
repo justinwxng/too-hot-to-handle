@@ -11,15 +11,17 @@ Mochi packed snacks. Sora packed skis. As the fans speed up, their stroll become
 
 ## Install
 
-Requires Omarchy, Python 3 and a running [mbpfan](https://github.com/linux-on-mac/mbpfan) service with `applesmc` and `coretemp`.
+Requires Omarchy 4.5+, Python 3, PolicyKit (`pkexec`), and a running [mbpfan](https://github.com/linux-on-mac/mbpfan) service with `applesmc` and `coretemp`.
 
-On GitHub, copy this repository’s **Code → HTTPS** URL. Run the command below in a terminal and paste the URL when prompted:
+On GitHub, copy this repository’s **Code → HTTPS** URL. Then run:
 
 ```bash
-omarchy plugin install --enable
+omarchy plugin add --enable
 ```
 
-After installing or updating the plugin, install the **root-only curve helper** once (rewrites `/etc/mbpfan.conf` via `pkexec` when you switch Normal / Max):
+Paste the URL when prompted. `omarchy plugin install` is the same command.
+
+After installing or updating the plugin, install the **root-only curve helper** once. Switching Normal / Max rewrites `/etc/mbpfan.conf` and restarts mbpfan:
 
 ```bash
 cd ~/.config/omarchy/plugins/too-hot-to-handle.fans
@@ -33,11 +35,15 @@ If you previously installed by hand, remove that copy first. For private reposit
 - **Update:** `omarchy plugin update too-hot-to-handle.fans` then re-run `sudo ./scripts/install-set-fan-mode.sh`
 - **Uninstall:** `omarchy plugin remove too-hot-to-handle.fans`
 
-## Features
+Removing the plugin does not delete `/usr/local/libexec/too-hot-to-handle/`. Remove that directory separately if you no longer want the helper.
+
+## Usage
 
 - Hover over the bar icon for fan speeds and CPU temperature.
+- Click the icon to open the popup. Escape closes it.
 - Open the popup to see each fan’s RPM, percentage and animated trail.
-- Switch between **Normal** and **Max** fan curves with a click or press `N` / `M` (rewrites `/etc/mbpfan.conf` and restarts mbpfan).
+- Switch between **Normal** and **Max** fan curves with a click or press `N` / `M`.
+- Press `T` to switch light and dark appearance, except while the fans are above 5,000 RPM.
 
 ## License
 

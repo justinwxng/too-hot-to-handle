@@ -898,7 +898,7 @@ Panel {
               model: root.fans.length
               delegate: FanSceneCard {
                 required property int index
-                readonly property int fanCount: Math.max(1, root.fans.length)
+                readonly property int cards: Math.max(1, root.fans.length)
                 readonly property var fanEntry: root.fans[index] || ({ index: index + 1, label: "", rpm: 0 })
 
                 modelData: fanEntry
@@ -908,8 +908,8 @@ Panel {
                 panelVisible: root.visible
                 overdrive: root.overdrive
                 isLight: root.isLight
-                fanCount: fanCount
-                cardWidth: fanCount === 1 ? card.width : (card.width - Style.space(12)) / 2
+                fanCount: cards
+                cardWidth: cards === 1 ? card.width : (card.width - Style.space(12)) / 2
                 clock: modelData.index === 2 ? root.fanClock2 : root.fanClock1
                 fanLabelFn: root.fanLabel
               }
