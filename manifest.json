@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "too-hot-to-handle.fans",
+  "name": "Too Hot to Handle",
+  "version": "1.0.0",
+  "author": "Too Hot to Handle contributors",
+  "license": "MIT",
+  "description": "MacBook fan speed monitor and controller for mbpfan. Follow Mochi and Sora from summer trails to snowy ski slopes as fan RPM rises.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Too Hot to Handle",
+    "description": "Monitor fan speed and switch between Normal and Max fan curves.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "centerEnd"
+  }
+}

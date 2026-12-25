@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.swp
+*.swo
+.audit/
+set_fan_mode.py.sha256
